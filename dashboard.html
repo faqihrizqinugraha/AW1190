@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永恒之光里兹 — Live Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --bg: #0c0c0f;
+            --surface: #131317;
+            --surface2: #1a1a20;
+            --border: rgba(255,255,255,0.06);
+            --text: #e8e8ec;
+            --muted: #5c5c6e;
+            --accent: #b8ff6e;
+            --accent-dim: rgba(184,255,110,0.12);
+            --red: #ff6b6b;
+            --red-dim: rgba(255,107,107,0.12);
+            --blue: #6eb8ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 32px;
+            font-weight: 300;
+        }
+
+        /* subtle noise texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HEADER ── */
+        header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 4px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.04em;
+        }
+
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: var(--accent-dim);
+            padding: 6px 14px;
+            border-radius: 100px;
+            letter-spacing: 0.08em;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ── STATS ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.2s;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .stat:nth-child(1) { animation-delay: 0.05s; }
+        .stat:nth-child(2) { animation-delay: 0.1s; }
+        .stat:nth-child(3) { animation-delay: 0.15s; }
+        .stat:nth-child(4) { animation-delay: 0.2s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat:hover {
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .stat-val {
+            font-size: 2.4rem;
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .stat-tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.68rem;
+            font-family: 'DM Mono', monospace;
+            padding: 3px 8px;
+            border-radius: 100px;
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        /* ── CHARTS ── */
+        .charts {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+            animation: fadeUp 0.5s ease 0.25s both;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 0.7rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 220px;
+        }
+
+        /* ── TABLE ── */
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            animation: fadeUp 0.5s ease 0.3s both;
+        }
+
+        .table-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-head h2 {
+            font-size: 0.7rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 12px 24px;
+            text-align: left;
+            font-size: 0.65rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-weight: 400;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody td {
+            padding: 14px 24px;
+            font-size: 0.82rem;
+            color: #8888a0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+
+        tbody tr:hover td {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        td.mono {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-ok {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .badge-err {
+            background: var(--red-dim);
+            color: var(--red);
+        }
+
+        /* ── CONTROLS ── */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+            animation: fadeUp 0.5s ease 0.35s both;
+        }
+
+        .btn {
+            padding: 11px 28px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 400;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-start {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-color: rgba(184,255,110,0.2);
+        }
+
+        .btn-start:hover {
+            background: rgba(184,255,110,0.2);
+        }
+
+        .btn-stop {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .btn-stop:hover {
+            background: var(--red-dim);
+            color: var(--red);
+            border-color: rgba(255,107,107,0.2);
+        }
+
+        .btn-refresh {
+            background: transparent;
+            color: var(--blue);
+            border-color: rgba(110,184,255,0.2);
+        }
+
+        .btn-refresh:hover {
+            background: rgba(110,184,255,0.1);
+        }
+
+        .status-bar {
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .charts { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            body { padding: 16px; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <h1>永恒之光里兹</h1>
+            <span>PREMIUM BOT DASHBOARD · v3.0</span>
+        </div>
+        <div class="live-pill">
+            <span class="dot"></span>
+            LIVE
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats" id="statsGrid">
+        <div class="stat"><div class="stat-label">Total Visits</div><div class="stat-val">—</div><div class="stat-tag">Loading...</div></div>
+        <div class="stat"><div class="stat-label">Success Rate</div><div class="stat-val">—</div><div class="stat-tag">Loading...</div></div>
+        <div class="stat"><div class="stat-label">Browsers</div><div class="stat-val">—</div><div class="stat-tag">Active</div></div>
+        <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">—</div><div class="stat-tag">Running</div></div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts">
+        <div class="card">
+            <div class="card-title">Traffic Overview</div>
+            <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Browser Distribution</div>
+            <div class="chart-wrap"><canvas id="browserChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+        <div class="table-head">
+            <h2>Recent Visits</h2>
+            <div class="live-pill" style="font-size:0.65rem; padding:4px 10px;">
+                <span class="dot"></span> LIVE
+            </div>
+        </div>
+        <table id="visitsTable">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>URL</th>
+                    <th>Browser</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4" class="mono" style="text-align:center; padding:32px; color:var(--muted);">Connecting to bot...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button class="btn btn-start" onclick="startBot()">Start Bot</button>
+        <button class="btn btn-stop" onclick="stopBot()">Stop Bot</button>
+        <button class="btn btn-refresh" onclick="refreshData()">⟳ Refresh</button>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar" id="statusBar">
+        <span>🟢 Bot Status: <span id="botStatus">Unknown</span></span>
+        <span>⏱️ Last Update: <span id="lastUpdate">—</span></span>
+    </div>
+
+</div>
+
+<script>
+    let trafficChart, browserChart;
+    let updateInterval = 3000; // 3 detik
+    let autoRefresh = true;
+
+    // Chart.js global defaults
+    Chart.defaults.color = '#5c5c6e';
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+    Chart.defaults.font.family = "'DM Mono', monospace";
+    Chart.defaults.font.size = 10;
+
+    // Auto refresh
+    setInterval(() => {
+        if (autoRefresh) {
+            updateDashboard();
+        }
+    }, updateInterval);
+
+    $(document).ready(() => {
+        updateDashboard();
+        updateStatus();
+    });
+
+    function updateDashboard() {
+        $.ajax({
+            url: '/api/stats',
+            method: 'GET',
+            timeout: 2000,
+            success: data => { 
+                updateStats(data); 
+                updateCharts(data);
+                updateStatus('online');
+            },
+            error: () => { 
+                loadMockData();
+                updateStatus('offline');
+            }
+        });
+        
+        $.ajax({
+            url: '/api/visits',
+            method: 'GET',
+            timeout: 2000,
+            success: visits => updateVisitsTable(visits),
+            error: () => loadMockVisits()
+        });
+    }
+
+    function updateStatus(status = 'online') {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString();
+        $('#lastUpdate').text(timeStr);
+        
+        if (status === 'online') {
+            $('#botStatus').text('Connected').css('color', '#b8ff6e');
+        } else {
+            $('#botStatus').text('Disconnected (Demo Mode)').css('color', '#ff6b6b');
+        }
+    }
+
+    // ── MOCK DATA (untuk demo tanpa backend) ──
+    function loadMockData() {
+        const mock = {
+            total_kunjungan: 14372,
+            sukses_rate: 97.4,
+            browser_stats: {
+                'chrome': 89,
+                'edge': 42,
+                'firefox': 16,
+                'opera': 5,
+                'brave': 3
+            },
+            daily_stats: [
+                ['Mon', 420], ['Tue', 580], ['Wed', 390], ['Thu', 750],
+                ['Fri', 610], ['Sat', 480], ['Sun', 330]
+            ],
+            durasi_berjalan: 3600
+        };
+        updateStats(mock);
+        updateCharts(mock);
+    }
+
+    function loadMockVisits() {
+        const browsers = ['Chrome 121', 'Firefox 123', 'Edge 120', 'Opera 106', 'Brave 120'];
+        const urls = [
+            'https://example.com/page/1',
+            'https://example.com/product/123',
+            'https://example.com/blog/post',
+            'https://example.com/checkout',
+        ];
+        const visits = Array.from({ length: 8 }, (_, i) => ({
+            timestamp: new Date(Date.now() - i * 47000).toLocaleTimeString(),
+            url: urls[i % urls.length],
+            browser: browsers[i % browsers.length],
+            success: Math.random() > 0.15
+        }));
+        updateVisitsTable(visits);
+    }
+
+    function updateStats(data) {
+        // Format browser stats untuk display
+        const browserCount = Object.keys(data.browser_stats || {}).length;
+        
+        // Hitung total kunjungan dari browser stats jika tidak ada
+        let totalVisits = data.total_kunjungan || 0;
+        if (totalVisits === 0 && data.browser_stats) {
+            totalVisits = Object.values(data.browser_stats).reduce((a, b) => a + b, 0);
+        }
+        
+        // Format durasi
+        let durasiStr = '—';
+        if (data.durasi_berjalan) {
+            const hours = Math.floor(data.durasi_berjalan / 3600);
+            const minutes = Math.floor((data.durasi_berjalan % 3600) / 60);
+            durasiStr = `${hours}h ${minutes}m`;
+        }
+        
+        const vals = [
+            totalVisits.toLocaleString(),
+            (data.sukses_rate || 0).toFixed(1) + '%',
+            browserCount,
+            durasiStr
+        ];
+        
+        const tags = ['Total', 'Success Rate', 'Active', 'Duration'];
+        const labels = ['Total Visits', 'Success Rate', 'Browsers', 'Duration'];
+
+        let html = '';
+        vals.forEach((v, i) => {
+            html += `
+                <div class="stat">
+                    <div class="stat-label">${labels[i]}</div>
+                    <div class="stat-val">${v}</div>
+                    <div class="stat-tag">${tags[i]}</div>
+                </div>`;
+        });
+        $('#statsGrid').html(html);
+    }
+
+    function updateCharts(data) {
+        // Siapkan data untuk traffic chart
+        const dailyData = data.daily_stats || [
+            ['Mon', 0], ['Tue', 0], ['Wed', 0], ['Thu', 0], 
+            ['Fri', 0], ['Sat', 0], ['Sun', 0]
+        ];
+        
+        if (trafficChart) trafficChart.destroy();
+        trafficChart = new Chart(document.getElementById('trafficChart'), {
+            type: 'line',
+            data: {
+                labels: dailyData.map(d => d[0]),
+                datasets: [{
+                    data: dailyData.map(d => d[1]),
+                    borderColor: '#b8ff6e',
+                    backgroundColor: 'rgba(184,255,110,0.06)',
+                    borderWidth: 1.5,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#b8ff6e',
+                    pointBorderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { display: false }, 
+                    tooltip: {
+                        backgroundColor: '#1a1a20',
+                        borderColor: 'rgba(255,255,255,0.08)',
+                        borderWidth: 1,
+                        titleColor: '#5c5c6e',
+                        bodyColor: '#e8e8ec',
+                        padding: 10,
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { maxTicksLimit: 4 } }
+                }
+            }
+        });
+
+        // Siapkan data untuk browser chart
+        let browserLabels = [];
+        let browserData = [];
+        let browserColors = ['#b8ff6e', '#6eb8ff', '#ff6b6b', '#ffb86e', '#bd93f9'];
+        
+        if (data.browser_stats) {
+            const sorted = Object.entries(data.browser_stats)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+            
+            browserLabels = sorted.map(s => s[0].charAt(0).toUpperCase() + s[0].slice(1));
+            browserData = sorted.map(s => s[1]);
+        }
+
+        if (browserChart) browserChart.destroy();
+        browserChart = new Chart(document.getElementById('browserChart'), {
+            type: 'doughnut',
+            data: {
+                labels: browserLabels,
+                datasets: [{
+                    data: browserData,
+                    backgroundColor: browserColors,
+                    borderWidth: 0,
+                    hoverOffset: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 16, usePointStyle: true, pointStyleWidth: 8 }
+                    },
+                    tooltip: {
+                        backgroundColor: '#1a1a20',
+                        borderColor: 'rgba(255,255,255,0.08)',
+                        borderWidth: 1,
+                        titleColor: '#5c5c6e',
+                        bodyColor: '#e8e8ec',
+                        padding: 10,
+                    }
+                }
+            }
+        });
+    }
+
+    function updateVisitsTable(visits) {
+        if (!visits || visits.length === 0) {
+            $('#visitsTable tbody').html(`
+                <tr>
+                    <td colspan="4" class="mono" style="text-align:center; padding:32px; color:var(--muted);">No visits data available</td>
+                </tr>
+            `);
+            return;
+        }
+        
+        let html = '';
+        visits.slice(0, 10).forEach(v => {
+            const url = v.url && v.url.length > 45 ? v.url.substring(0, 45) + '…' : (v.url || '—');
+            html += `
+                <tr>
+                    <td class="mono">${v.timestamp || '—'}</td>
+                    <td class="mono" style="color:var(--muted)">${url}</td>
+                    <td>${v.browser || 'Unknown'}</td>
+                    <td><span class="badge ${v.success ? 'badge-ok' : 'badge-err'}">${v.success ? 'OK' : 'FAIL'}</span></td>
+                </tr>`;
+        });
+        $('#visitsTable tbody').html(html);
+    }
+
+    function startBot() {
+        $.ajax({
+            url: '/api/control/start',
+            method: 'GET',
+            timeout: 2000,
+            success: () => {
+                const btn = $('.btn-start');
+                btn.text('✓ Started');
+                setTimeout(() => btn.text('Start Bot'), 2000);
+                autoRefresh = true;
+            },
+            error: () => {
+                alert('Cannot connect to bot. Running in demo mode?');
+                loadMockData();
+            }
+        });
+    }
+
+    function stopBot() {
+        $.ajax({
+            url: '/api/control/stop',
+            method: 'GET',
+            timeout: 2000,
+            success: () => {
+                const btn = $('.btn-stop');
+                btn.text('✗ Stopped');
+                setTimeout(() => btn.text('Stop Bot'), 2000);
+            },
+            error: () => {
+                alert('Cannot connect to bot. Running in demo mode?');
+            }
+        });
+    }
+
+    function refreshData() {
+        const btn = $('.btn-refresh');
+        btn.text('⟳ Refreshing...');
+        updateDashboard();
+        setTimeout(() => btn.text('⟳ Refresh'), 1000);
+    }
+
+    function toggleAutoRefresh() {
+        autoRefresh = !autoRefresh;
+        const btn = $('#toggleRefresh');
+        if (autoRefresh) {
+            btn.text('⏸ Pause');
+        } else {
+            btn.text('▶ Resume');
+        }
+    }
+</script>
+</body>
+</html>
