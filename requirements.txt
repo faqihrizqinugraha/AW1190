@@ -1,0 +1,14 @@
+# Core dependencies
+colorama==0.4.6
+pyfiglet==0.8.post1
+requests==2.31.0
+psutil==5.9.6
+
+# Windows specific
+pywin32==306 ; platform_system == "Windows"
+
+# Optional for better performance
+urllib3==2.1.0
+certifi==2024.2.2
+idna==3.6
+charset-normalizer==3.3.2

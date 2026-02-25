@@ -1,0 +1,139 @@
+
+TAMPILAN BOT SAAT DIJALANKAN
+
+
+1. TAMPILAN AWAL (Splash Screen)
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║             ███████╗████████╗███████╗██████╗ ███╗   ██╗          ║
+║             ██╔════╝╚══██╔══╝██╔════╝██╔══██╗████╗  ██║          ║
+║             █████╗     ██║   █████╗  ██████╔╝██╔██╗ ██║          ║
+║             ██╔══╝     ██║   ██╔══╝  ██╔══██╗██║╚██╗██║          ║
+║             ███████╗   ██║   ███████╗██║  ██║██║ ╚████║          ║
+║             ╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝          ║
+║                                                                   ║
+║              ██████╗ ██╗███████╗    ██████╗  ██████╗ ████████╗   ║
+║              ██╔══██╗██║╚══███╔╝    ██╔══██╗██╔═══██╗╚══██╔══╝   ║
+║              ██████╔╝██║  ███╔╝     ██████╔╝██║   ██║   ██║      ║
+║              ██╔══██╗██║ ███╔╝      ██╔══██╗██║   ██║   ██║      ║
+║              ██║  ██║██║███████╗    ██║  ██║╚██████╔╝   ██║      ║
+║              ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝  ╚═╝ ╚═════╝    ╚═╝      ║
+║                                                                   ║
+║                   永恒之光里兹 - ETERNAL LIGHT RIZ                 ║
+║                      Bot Traffic Web Premium                     ║
+║                          Version 2.0.0                            ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+⚡ SISTEM INFORMATION
+├─ OS        : Windows 10 10.0.19045
+├─ Python    : 3.11.5
+├─ User      : Rizky
+└─ Computer  : RIZKY-PC
+
+🎯 TARGET KONFIGURASI
+├─ URL       : https//contohbotizz
+├─ Durasi    : 1 jam 0 menit
+├─ Jeda      : 8-25 detik
+└─ Incognito : ✓
+
+🌐 BROWSER TERDETEKSI
+├─ [1] Chrome  : chrome.exe
+├─ [2] Edge    : msedge.exe
+└─ [3] Firefox : firefox.exe
+
+Tekan ENTER untuk memulai bot...
+
+2. TAMPILAN SAAT BOT BERJALAN (Live Monitor)
+
+
+╔═══════════════════════════════════════════════════════════════════╗
+║                   永恒之光里兹 - ETERNAL LIGHT RIZ                 ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📊 LIVE TRAFFIC MONITOR
+════════════════════════════════════════════════════════════════════
+
+[14:30:25] Kunjungan #001
+├─ Browser   : Chrome
+├─ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+├─ Melihat   : 15 detik
+├─ Jeda      : 12 detik
+├─ Progress  : ████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 12.5%
+├─ Waktu     : 00:07:35
+└─ Sisa      : 00:52:25
+
+[14:31:52] Kunjungan #002
+├─ Browser   : Firefox
+├─ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; rv:121.0) Geck...
+├─ Melihat   : 22 detik
+├─ Jeda      : 18 detik
+├─ Progress  : ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 18.3%
+├─ Waktu     : 00:10:58
+└─ Sisa      : 00:49:02
+
+[14:33:41] Kunjungan #003
+├─ Browser   : Edge
+├─ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+├─ Melihat   : 8 detik
+├─ Jeda      : 21 detik
+├─ Progress  : ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 25.7%
+├─ Waktu     : 00:15:25
+└─ Sisa      : 00:44:35
+
+[14:35:28] Kunjungan #004
+├─ Browser   : Chrome
+├─ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+├─ Melihat   : 18 detik
+├─ Jeda      : 9 detik
+├─ Progress  : ██████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ 31.2%
+├─ Waktu     : 00:18:44
+└─ Sisa      : 00:41:16
+
+⚡ Membuka tab baru...
+
+3. TAMPILAN SAAT SELESAI (Statistik)
+
+════════════════════════════════════════════════════════════════════
+
+📈 STATISTIK BOT 永恒之光里兹
+════════════════════════════════════════════════════════════════════
+
+Total Kunjungan   : 147 kali
+Total Waktu       : 3600 detik (60.0 menit)
+Rata-rata Jeda    : 24.5 detik/kunjungan
+
+Statistik Browser:
+  ├─ Chrome    : 89 kali (60.5%)
+  ├─ Edge      : 42 kali (28.6%)
+  ├─ Firefox   : 16 kali (10.9%)
+  └─ default   : 0 kali (0.0%)
+
+✨ Bot selesai bekerja! Terima kasih menggunakan 永恒之光里兹
+════════════════════════════════════════════════════════════════════
+
+Lihat log lengkap? (y/n): y
+Log disimpan ke: log_永恒之光里兹_20240225_143022.json
+
+4. TAMPILAN FILE LOG (JSON)
+
+{
+  "waktu_mulai": "2024-02-25 14:30:22",
+  "waktu_akhir": "2024-02-25 15:30:22",
+  "total_durasi": 3600,
+  "total_kunjungan": 147,
+  "browser_stats": {
+    "chrome": 89,
+    "edge": 42,
+    "firefox": 16
+  },
+  "konfigurasi": {
+    "url": "https://contohbotizz",
+    "durasi": 3600,
+    "min_jeda": 8,
+    "max_jeda": 25,
+    "incognito": true,
+    "multi_tab": true
+  }
+}

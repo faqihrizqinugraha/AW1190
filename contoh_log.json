@@ -1,0 +1,169 @@
+{
+  "waktu_mulai": "2024-02-25T14:30:22.123456",
+  "waktu_akhir": "2024-02-25T15:30:22.123456",
+  "total_kunjungan": 147,
+  "kunjungan_berhasil": 145,
+  "kunjungan_gagal": 2,
+  "sukses_rate": 98.64,
+  "browser_stats": {
+    "chrome": 89,
+    "edge": 42,
+    "firefox": 16,
+    "opera": 5,
+    "brave": 3,
+    "vivaldi": 2
+  },
+  "total_scroll": 89,
+  "total_click": 34,
+  "total_tab_baru": 12,
+  "total_errors": 2,
+  "durasi_berjalan": 3600.0,
+  "konfigurasi": {
+    "url": "https://example.com",
+    "durasi": 3600,
+    "min_jeda": 8,
+    "max_jeda": 25,
+    "min_lihat": 5,
+    "max_lihat": 30,
+    "incognito": true,
+    "multi_tab": true,
+    "scroll_chance": 0.7,
+    "click_chance": 0.3,
+    "new_tab_chance": 0.1
+  },
+  "riwayat_kunjungan": [
+    {
+      "waktu": "2024-02-25T15:29:45.123456",
+      "browser": "chrome",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 15,
+      "scroll": 3,
+      "click": 1
+    },
+    {
+      "waktu": "2024-02-25T15:28:30.123456",
+      "browser": "edge",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 22,
+      "scroll": 5,
+      "click": 0
+    },
+    {
+      "waktu": "2024-02-25T15:26:45.123456",
+      "browser": "firefox",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 8,
+      "scroll": 1,
+      "click": 2
+    },
+    {
+      "waktu": "2024-02-25T15:25:15.123456",
+      "browser": "chrome",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 18,
+      "scroll": 4,
+      "click": 0
+    },
+    {
+      "waktu": "2024-02-25T15:23:30.123456",
+      "browser": "opera",
+      "url": "https://example.com",
+      "berhasil": false,
+      "durasi": 5,
+      "scroll": 0,
+      "click": 0,
+      "error": "Browser crashed"
+    },
+    {
+      "waktu": "2024-02-25T15:22:45.123456",
+      "browser": "chrome",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 25,
+      "scroll": 7,
+      "click": 2
+    },
+    {
+      "waktu": "2024-02-25T15:20:15.123456",
+      "browser": "edge",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 12,
+      "scroll": 2,
+      "click": 1
+    },
+    {
+      "waktu": "2024-02-25T15:18:45.123456",
+      "browser": "brave",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 16,
+      "scroll": 3,
+      "click": 0
+    },
+    {
+      "waktu": "2024-02-25T15:16:30.123456",
+      "browser": "firefox",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 20,
+      "scroll": 4,
+      "click": 1
+    },
+    {
+      "waktu": "2024-02-25T15:14:15.123456",
+      "browser": "chrome",
+      "url": "https://example.com",
+      "berhasil": true,
+      "durasi": 14,
+      "scroll": 2,
+      "click": 0
+    }
+  ],
+  "statistik_harian": {
+    "2024-02-25": {
+      "kunjungan": 147,
+      "berhasil": 145,
+      "gagal": 2,
+      "browser": {
+        "chrome": 89,
+        "edge": 42,
+        "firefox": 16,
+        "opera": 5,
+        "brave": 3,
+        "vivaldi": 2
+      }
+    }
+  },
+  "statistik_jam": {
+    "14": 75,
+    "15": 72
+  },
+  "performa": {
+    "rata_rata_durasi": 15.8,
+    "rata_rata_jeda": 24.5,
+    "rata_rata_scroll_per_kunjungan": 0.6,
+    "rata_rata_click_per_kunjungan": 0.23,
+    "browser_terbanyak": "chrome",
+    "waktu_puncak": "14:30 - 15:30"
+  },
+  "system_info": {
+    "os": "Windows 10",
+    "os_version": "10.0.19045",
+    "python_version": "3.11.5",
+    "hostname": "RIZKY-PC",
+    "username": "Rizky",
+    "cpu_usage": 23.5,
+    "memory_usage": 45.2
+  },
+  "metadata": {
+    "version": "3.0.0",
+    "generated_by": "永恒之光里兹 Bot",
+    "timestamp": "2024-02-25T15:30:22.123456",
+    "log_format": "v2"
+  }
+}
